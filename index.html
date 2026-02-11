@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floral Landscapes | Bespoke Kenyan Architecture</title>
+    <meta name="description" content="Premium landscape architecture in Nairobi. We design living art for the modern home.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* --- 0.1% CODER VARIABLES --- (EXACTLY AS BEFORE) */
+        :root {
+            --bg-color: #F3F1EC;
+            --text-main: #1a1a1a;
+            --text-light: #6e6e6e;
+            --accent-green: #3A4D39;
+            --accent-sage: #739072;
+            --accent-gold: #D4AF37;
+            --white: #ffffff;
+            --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9000;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* --- PRELOADER (unchanged) --- */
+        .preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--accent-green);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .preloader-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--white);
+            font-style: italic;
+            overflow: hidden;
+        }
+        .line-mask { overflow: hidden; }
+
+        /* --- TYPOGRAPHY (unchanged) --- */
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 300; }
+        .hero-title { 
+            font-size: clamp(3rem, 8vw, 7rem); 
+            line-height: 0.9; 
+            color: var(--white);
+            text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+        .hero-subtitle { 
+            font-size: clamp(1rem, 2vw, 1.5rem); 
+            color: rgba(255,255,255,0.9); 
+            margin-top: 20px; 
+            font-weight: 300; 
+            letter-spacing: 1px;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- NAVIGATION (unchanged) --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s var(--ease-premium);
+        }
+        nav.scrolled { 
+            padding: 15px 5%; 
+            background: rgba(243, 241, 236, 0.85); 
+            backdrop-filter: blur(10px); 
+        }
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 500; 
+            letter-spacing: -1px; 
+            color: var(--white); 
+            position: relative; 
+            z-index: 1002;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: color 0.3s;
+        }
+        nav.scrolled .logo { color: var(--accent-green); }
+        .logo span { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+        /* --- BURGER (unchanged) --- */
+        .burger {
+            width: 40px; height: 40px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-end;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1002;
+        }
+        .burger span {
+            display: block; height: 2px; background: var(--white);
+            transition: all 0.5s var(--ease-premium);
+        }
+        nav.scrolled .burger span { background: var(--accent-green); }
+        .burger span:nth-child(1) { width: 30px; }
+        .burger span:nth-child(2) { width: 40px; }
+        .burger span:nth-child(3) { width: 20px; }
+        .burger.active span { background: var(--white) !important; }
+        .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); width: 30px; }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); width: 30px; }
+
+        /* --- FULL SCREEN MENU (unchanged) --- */
+        .menu-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: var(--accent-green);
+            z-index: 1001;
+            clip-path: circle(0% at 95% 5%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: clip-path 0.8s var(--ease-premium);
+        }
+        .menu-overlay.active { clip-path: circle(150% at 95% 5%); }
+        .menu-links { list-style: none; text-align: center; }
+        .menu-links li { overflow: hidden; margin: 10px 0; }
+        .menu-links a {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--white);
+            text-decoration: none;
+            font-style: italic;
+            transform: translateY(100%);
+            transition: color 0.3s;
+        }
+        .menu-links a:hover { color: var(--accent-gold); }
+
+        /* --- HERO (unchanged) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.15)), url('https://images.pexels.com/photos/6871906/pexels-photo-6871906.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-size: cover;
+            background-position: center 30%;
+            background-attachment: fixed;
+            isolation: isolate;
+        }
+        @media (hover: none) { .hero { background-attachment: scroll; } }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(243, 241, 236, 0.1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-content { width: 60%; z-index: 3; position: relative; }
+
+        /* --- BUTTONS (unchanged) --- */
+        .btn-magnetic {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 40px;
+            border: 1px solid var(--white);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 1;
+            cursor: pointer;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+        .btn-magnetic::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: var(--white);
+            transition: width 0.4s var(--ease-premium);
+            z-index: -1;
+        }
+        .btn-magnetic:hover { color: var(--accent-green); }
+        .btn-magnetic:hover::before { width: 100%; }
+
+        /* --- SECTIONS (unchanged except added services) --- */
+        section { padding: 120px 5%; }
+
+        /* --- SERVICES GRID — now with icons and two new services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .service-item {
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 30px;
+            transition: border-color 0.3s;
+        }
+        .service-item:hover { border-color: var(--accent-green); }
+        .service-item i {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+        .service-item h3 { 
+            font-size: 2rem; 
+            margin-bottom: 15px; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .service-item p { color: var(--text-light); line-height: 1.6; }
+
+        /* --- PORTFOLIO — INFINITE HORIZONTAL SCROLL (NEW) --- */
+        #portfolio {
+            padding: 120px 0;
+            overflow: hidden;
+            width: 100%;
+        }
+        .portfolio-header {
+            padding: 0 5% 40px;
+        }
+        .portfolio-header h2 {
+            font-size: 3rem;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+        }
+        .portfolio-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        .infinite-scroll-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            padding: 20px 0;
+        }
+        .infinite-scroll-container::before,
+        .infinite-scroll-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .infinite-scroll-container::before {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-color), transparent);
+        }
+        .infinite-scroll-container::after {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-color), transparent);
+        }
+        .infinite-track {
+            display: flex;
+            gap: 30px;
+            width: fit-content;
+            animation: scrollInfinite 45s linear infinite;
+            padding: 0 20px;
+        }
+        .infinite-track:hover {
+            animation-play-state: paused;
+        }
+        .infinite-item {
+            flex: 0 0 400px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.05);
+            transition: all 0.5s var(--ease-premium);
+        }
+        .infinite-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 45px rgba(58, 77, 57, 0.15);
+        }
+        .infinite-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s var(--ease-premium);
+        }
+        .infinite-item:hover img {
+            transform: scale(1.1);
+        }
+        .infinite-item-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.5s var(--ease-premium);
+        }
+        .infinite-item:hover .infinite-item-caption {
+            transform: translateY(0);
+        }
+        .infinite-item-caption h4 {
+            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 5px;
+        }
+        .infinite-item-caption p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        @keyframes scrollInfinite {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-50% - 15px)); }
+        }
+
+        /* --- FLOATING BUTTONS (unchanged) --- */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; left: 30px;
+            width: 60px; height: 60px;
+            background: #25d366; color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; z-index: 800;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-decoration: none;
+            transition: transform 0.3s var(--ease-premium), box-shadow 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+        }
+        .back-top {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 60px; height: 60px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; cursor: pointer;
+            opacity: 0; visibility: hidden;
+            z-index: 800;
+            transform: translateY(20px);
+            transition: all 0.5s var(--ease-premium);
+            color: var(--white);
+            border: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-decoration: none;
+        }
+        .back-top i { font-size: 1.2rem; }
+        .back-top.active { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-top:hover {
+            background: var(--accent-sage);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(58, 77, 57, 0.2);
+        }
+
+        /* --- PROFESSIONAL FOOTER — REFINED & ELEGANT --- */
+        footer {
+            background: var(--accent-green);
+            color: #fff;
+            padding: 80px 5% 0;
+            position: relative;
+            font-weight: 300;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.8fr 1fr 1fr 1.2fr;
+            gap: 60px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-info .logo {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-shadow: none;
+        }
+        .footer-info p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            max-width: 320px;
+        }
+
+        .footer-nav h4 {
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.9);
+        }
+        .footer-nav ul {
+            list-style: none;
+        }
+        .footer-nav li {
+            margin-bottom: 12px;
+        }
+        .footer-nav a {
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+            transition: all 0.25s ease;
+            display: inline-block;
+            position: relative;
+        }
+        .footer-nav a:hover {
+            color: var(--accent-gold);
+            transform: translateX(5px);
+        }
+
+        .footer-contact {
+            color: rgba(255,255,255,0.7);
+        }
+        .footer-contact h4 {
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.9);
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .contact-item i {
+            color: var(--accent-gold);
+            width: 18px;
+            margin-top: 3px;
+        }
+        .contact-item span {
+            color: rgba(255,255,255,0.7);
+        }
+        .contact-item a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+        .contact-item a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+        }
+        .social-links a {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .social-links a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-4px);
+        }
+
+        .credit {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .credit span {
+            color: var(--accent-gold);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .credit i {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* --- RESPONSIVE FOOTER (updated) --- */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+                gap: 40px;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-content { width: 100%; text-align: center; }
+            .hero { 
+                background-attachment: scroll;
+                justify-content: center;
+                text-align: center;
+            }
+            .hero-title { font-size: 4rem; }
+            .menu-links a { font-size: 2.5rem; }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .footer-info p { max-width: 100%; margin-left: auto; margin-right: auto; }
+            .contact-item { justify-content: center; }
+            .footer-bottom { 
+                flex-direction: column; 
+                gap: 20px; 
+                text-align: center;
+                padding: 30px 0;
+            }
+            .social-links { justify-content: center; }
+            .infinite-item { flex: 0 0 300px; height: 400px; }
+        }
+        @media (max-width: 480px) {
+            .hero-title { font-size: 3rem; }
+            .back-top { width: 50px; height: 50px; }
+            .whatsapp-float { width: 50px; height: 50px; font-size: 22px; }
+            .infinite-item { flex: 0 0 280px; height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="noise-overlay"></div>
+
+    <div class="preloader">
+        <div class="line-mask"><div class="preloader-text">Floral</div></div>
+        <div class="line-mask"><div class="preloader-text">Landscapes</div></div>
+    </div>
+
+    <nav>
+        <div class="logo">FLORAL <span>Landscapes</span></div>
+        <div class="burger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="menu-overlay">
+        <ul class="menu-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Philosophy</a></li>
+            <li><a href="#services">Design & Build</a></li>
+            <li><a href="#portfolio">Selected Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="line-mask"><h1 class="hero-title">Nature,</h1></div>
+            <div class="line-mask"><h1 class="hero-title">Curated.</h1></div>
+            <p class="hero-subtitle">High-end landscape architecture for Nairobi's finest estates.</p>
+            <a href="#contact" class="btn-magnetic">Start Project</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div style="max-width: 800px;">
+            <p style="color: var(--accent-sage); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">Est. 2015 Nairobi</p>
+            <h2 style="font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.2;">
+                We don't just plant trees; we architect ecosystems. We believe that true luxury is a seamless transition between the built environment and the organic world.
+            </h2>
+        </div>
+    </section>
+
+    <!-- SERVICES – now with icons and two additional services -->
+    <section id="services">
+        <div class="services-grid">
+            <div class="service-item">
+                <i class="fas fa-pencil-ruler"></i>
+                <span style="font-size: 3rem; color: var(--accent-gold); display:block; margin-bottom:10px;">01</span>
+                <h3>Conceptual Design</h3>
+                <p>3D visualizations and architectural blueprints tailored to the unique topography of Karen and Muthaiga.</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-trowel"></i>
+                <span style="font-size: 3rem; color: var(--accent-gold); display:block; margin-bottom:10px;">02</span>
+                <h3>Hardscaping</h3>
+                <p>Installation of pergolas, water features, and stone pathways using locally sourced materials.</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-leaf"></i>
+                <span style="font-size: 3rem; color: var(--accent-gold); display:block; margin-bottom:10px;">03</span>
+                <h3>Botanical Curation</h3>
+                <p>Selection of rare and indigenous flora that thrives in the Nairobi climate.</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-hand-sparkles"></i>
+                <span style="font-size: 3rem; color: var(--accent-gold); display:block; margin-bottom:10px;">04</span>
+                <h3>Maintenance</h3>
+                <p>Seasonal pruning, organic pest control, and continual care to keep landscapes pristine.</p>
+            </div>
+            <div class="service-item">
+                <i class="fas fa-water"></i>
+                <span style="font-size: 3rem; color: var(--accent-gold); display:block; margin-bottom:10px;">05</span>
+                <h3>Irrigation Solutions</h3>
+                <p>Smart, water-efficient systems designed for Nairobi's climate – drought‑resistant and sustainable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO – INFINITE HORIZONTAL SCROLL (SEAMLESS, FAST-LOADING) -->
+    <section id="portfolio">
+        <div class="portfolio-header">
+            <h2>Selected Works</h2>
+            <p>A living gallery of our finest installations — infinitely scrolling.</p>
+        </div>
+        <div class="infinite-scroll-container">
+            <div class="infinite-track" id="infiniteTrack">
+                <!-- JS will populate this with duplicated items for seamless loop -->
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--white);">
+        <h2 style="font-size: 4rem; text-align: center; margin-bottom: 50px;">Let's Cultivate.</h2>
+        <div style="text-align: center;">
+            <a href="mailto:hello@florallandscapes.co.ke" class="btn-magnetic" style="border-color: var(--accent-green); color: var(--accent-green); background: transparent;">Get a Quote</a>
+            <p style="margin-top: 30px; color: var(--text-light);">Kilimani, Nairobi, Kenya</p>
+            <p style="margin-top: 10px; color: var(--text-light);">+254 700 000 000</p>
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL FOOTER — COMPLETELY REFINED -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <div class="logo">FLORAL <span>Landscapes</span></div>
+                <p>Bespoke landscape architecture rooted in Kenyan soil. We transform estates into living galleries of indigenous beauty.</p>
+            </div>
+            
+            <div class="footer-nav">
+                <h4>Studio</h4>
+                <ul>
+                    <li><a href="#about">Philosophy</a></li>
+                    <li><a href="#services">Design & Build</a></li>
+                    <li><a href="#portfolio">Selected Works</a></li>
+                    <li><a href="#contact">Inquiries</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-nav">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Conceptual Design</a></li>
+                    <li><a href="#services">Hardscaping</a></li>
+                    <li><a href="#services">Botanical Curation</a></li>
+                    <li><a href="#services">Maintenance</a></li>
+                    <li><a href="#services">Irrigation Solutions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Kilimani, Nairobi, Kenya</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+254700000000">+254 700 000 000</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:hello@florallandscapes.co.ke">hello@florallandscapes.co.ke</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Mon–Fri: 8am – 6pm</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="credit">
+                <i class="fas fa-leaf"></i>
+                Masterfully crafted by <span>Dw33pY</span>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/254700000000" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <button class="back-top" id="backTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // --- 0.1% CODER JAVASCRIPT LOGIC (EXACT BEHAVIOR, ONLY PORTFOLIO POPULATION ADDED) ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ========== PORTFOLIO INFINITE SCROLL – FASTER LOADING (OPTIMIZED IMAGES) ==========
+        const portfolioImages = [
+            { src: "https://images.pexels.com/photos/7728706/pexels-photo-7728706.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Water Garden", location: "Muthaiga" },
+            { src: "https://images.pexels.com/photos/14500727/pexels-photo-14500727.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Forest Retreat", location: "Karen" },
+            { src: "https://images.pexels.com/photos/26827231/pexels-photo-26827231.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Botanical Sanctuary", location: "Kitisuru" },
+            { src: "https://images.pexels.com/photos/4162016/pexels-photo-4162016.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Evening Terrace", location: "Runda" },
+            { src: "https://images.pexels.com/photos/6871906/pexels-photo-6871906.jpeg?auto=compress&cs=tinysrgb&w=800", title: "Pavilion Garden", location: "Lavington" }
+        ];
+
+        const track = document.getElementById('infiniteTrack');
+        if (track) {
+            // Duplicate array twice for seamless loop
+            const allItems = [...portfolioImages, ...portfolioImages];
+            allItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'infinite-item';
+                div.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" loading="lazy" fetchpriority="low">
+                    <div class="infinite-item-caption">
+                        <h4>${item.title}</h4>
+                        <p>${item.location}, Nairobi</p>
+                    </div>
+                `;
+                track.appendChild(div);
+            });
+        }
+
+        // ========== PRELOADER (unchanged) ==========
+        const tlLoader = gsap.timeline();
+        tlLoader.from(".preloader-text", { y: 100, duration: 1, stagger: 0.2, ease: "power4.out" })
+            .to(".preloader", { y: "-100%", duration: 1.2, ease: "power2.inOut", delay: 0.5 })
+            .from(".hero-title", { y: 100, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out" }, "-=0.8")
+            .from(".hero-subtitle", { y: 30, opacity: 0, duration: 1, ease: "power4.out" }, "-=0.4")
+            .from(".btn-magnetic", { y: 30, opacity: 0, duration: 0.8, ease: "power4.out" }, "-=0.2");
+
+        // ========== MOBILE MENU (unchanged) ==========
+        const burger = document.querySelector('.burger');
+        const menuOverlay = document.querySelector('.menu-overlay');
+        const menuLinks = document.querySelectorAll('.menu-links a');
+        let isMenuOpen = false;
+
+        burger.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            burger.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+
+            if (isMenuOpen) {
+                gsap.to(menuLinks, { y: 0, duration: 0.8, stagger: 0.1, delay: 0.4, ease: "power3.out" });
+            } else {
+                gsap.to(menuLinks, { y: "100%", duration: 0.3 });
+            }
+        });
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                burger.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                gsap.to(menuLinks, { y: "100%", duration: 0.3 });
+            });
+        });
+
+        // ========== PARALLAX (unchanged) ==========
+        gsap.to(".hero", {
+            backgroundPosition: "center 25%",
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+        });
+
+        // ========== SERVICE ITEMS REVEAL (unchanged) ==========
+        const services = document.querySelectorAll('.service-item');
+        services.forEach((service, index) => {
+            gsap.from(service, {
+                y: 50, opacity: 0, duration: 1,
+                scrollTrigger: { trigger: service, start: "top 85%" }
+            });
+        });
+
+        // ========== NAVBAR SCROLL & BACK TO TOP (unchanged) ==========
+        const backTopBtn = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+            backTopBtn.classList.toggle('active', window.scrollY > 500);
+        });
+        backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ========== MAGNETIC BUTTONS (unchanged) ==========
+        const btns = document.querySelectorAll('.btn-magnetic');
+        btns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const pos = btn.getBoundingClientRect();
+                const x = e.clientX - pos.left - pos.width / 2;
+                const y = e.clientY - pos.top - pos.height / 2;
+                gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: "power2.out" });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1,0.3)" });
+            });
+        });
+
+        // ========== WHATSAPP PULSE (unchanged) ==========
+        gsap.to('.whatsapp-float', { scale: 1.1, duration: 1, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+        // ========== SMOOTH SCROLL (unchanged) ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
